@@ -1,3 +1,8 @@
+
+<?php
+include "db.php";
+$result = mysqli_query($conn, "SELECT * FROM student");
+?>
 <!DOCTYPE html>
 <html>
 <head>
@@ -24,5 +29,31 @@
     <button type="submit">Add Student</button>
 
 </form>
+
+<hr>
+
+<h2>Student Records</h2>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+</tr>
+
+<?php while ($row = mysqli_fetch_assoc($result)) { ?>
+
+<tr>
+    <td><?= $row['id'] ?></td>
+    <td><?=$row['name'] ?></td>
+    <td><?= $row['email'] ?></td>
+    <td><?= $row['course'] ?></td>
+</tr>
+
+<?php } ?>
+
+</table>
+
 </body>
 </html>
